@@ -66,7 +66,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--ti
 #res{margin-top:20px;max-width:640px}.vr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0}.vr img{height:48px;max-width:34px;object-fit:contain;mix-blend-mode:multiply;justify-self:center}.vr u{display:block;height:10px;border-radius:5px;background:var(--sun);margin-top:5px;text-decoration:none}.vr.win u{background:#0a5f62}.vr strong{font-size:20px}
 #list:not(.all) .off:not(.keep){display:none}#list:not(.all) .gp:not(:has(.row:not(.off))):not(:has(.keep)){display:none}
 </style></head><body>
-<header class="band"><h1>Bebidas de Búzios</h1><p id="eh"></p><p>Falta somar o frete e o gelo. Energético e complementos a gente resolve depois.</p></header>
+<header class="band"><h1>Bebidas de Búzios</h1><p id="eh"></p><p>Ainda falta somar energético, complementos, gelo e frete.</p></header>
 <section class="band" id="have"><span id="hp"></span><div><h2>2 Grey Goose</h2><p>Já temos! Não entram na conta.</p></div></section>
 <section class="band" id="shelf"></section>
 <main>
@@ -122,7 +122,7 @@ const line=i=>`${S.q[i.id]}x ${i.n}`;
 const msg=c=>{if(!c.on.length)return'O pedido está vazio. Adicione uma bebida para montar a mensagem.';
 if(S.tab==0)return`Oi! Quero fazer um pedido, pode confirmar disponibilidade e valor?\n\n${c.on.filter(i=>!i.x).map(line).join('\n')}\n\nPela tabela deu ${R(c.sup)}.\n\nVocês entregam? Qual o frete e o prazo? Precisa chegar antes do dia 28/12.${S.q.ice?'\nA Smirnoff Ice vende avulsa ou só em caixa fechada?':''}`;
 const id=I.filter(i=>i.g>3&&!S.q[i.id]);
-return`Gente, o pedido de bebida de Búzios está assim:\n\n${[0,1,2,3,4,5].map(g=>[g,c.on.filter(i=>i.g==g)]).filter(x=>x[1].length).map(x=>`${G[x[0]]}:\n${x[1].map(line).join('\n')}`).join('\n\n')}\n\nJá temos:\n2x Grey Goose\n\nTotal: ${R(c.tot)}\nDá ${R(c.tot/c.pe)} por pessoa (${c.pe} pessoas)${c.miss.length?', ainda sem frete':''}. Energético e complementos a gente vê depois.${id.length?`\n\nQuerem colocar algo diferente?\n${[4,5].map(g=>[g,id.filter(i=>i.g==g)]).filter(x=>x[1].length).map(x=>`\n${G[x[0]]}:\n`+x[1].map(i=>`${i.vq}x ${i.n}: ${R(i.p*i.vq)}`).join('\n')).join('\n')}`:''}`};
+return`Gente, o pedido de bebida de Búzios está assim:\n\n${[0,1,2,3,4,5].map(g=>[g,c.on.filter(i=>i.g==g)]).filter(x=>x[1].length).map(x=>`${G[x[0]]}:\n${x[1].map(line).join('\n')}`).join('\n\n')}\n\nJá temos:\n2x Grey Goose\n\nTotal: ${R(c.tot)}\nDá ${R(c.tot/c.pe)} por pessoa (${c.pe} pessoas). Ainda falta somar energético, complementos${c.miss.length?', gelo e frete':' e gelo'}.${id.length?`\n\nQuerem colocar algo diferente?\n${[4,5].map(g=>[g,id.filter(i=>i.g==g)]).filter(x=>x[1].length).map(x=>`\n${G[x[0]]}:\n`+x[1].map(i=>`${i.vq}x ${i.n}: ${R(i.p*i.vq)}`).join('\n')).join('\n')}`:''}`};
 const ex=I.filter(i=>i.g>3),nm=i=>i.n.replace(/^(Gin|Rum|Espumante Casa|Espumante)\s*/,'').replace(/ (\d+x)?\d+ml$/,'').replace(/ (lata|long neck)$/,'').replace(/^(St Pierre|Xarope)\s*/,'').replace(/ (Moscatel|Frisante Rosé|Réserve Brut)$/,''),ck='<em><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></em>',esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),flat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('vb').innerHTML=[4,5].map(g=>`<h3>${G[g]}</h3><div class="sh">${ex.filter(i=>i.g==g).map(i=>`<button type="button" data-v="${i.id}">${ck}${pic(i.id)}<i></i><b>${nm(i)}</b><small>${i.vt}<br>+ ${R(i.p*i.vq/10)} por pessoa</small></button>`).join('')}</div>`).join('');
 
@@ -142,7 +142,7 @@ const fig=(k,f,n,t,l)=>`<figure><div class="b" style="--h:${H2[f]}">${pic(k).rep
 $('hp').innerHTML=pic('greygoose','Garrafa de Grey Goose').repeat(2);$('shelf').innerHTML=G.map((g,k)=>[g,c.on.filter(i=>i.g==k)]).filter(x=>x[1].length).map(x=>`<div class="sg"><h2>${x[0]}</h2><div>${x[1].map(i=>{const t=S.q[i.id]*i.u;return fig(i.id,i.f,Math.min(t,3),t,i.n.replace(/^(Vodka|Licor (?!43)|Cerveja|Energético|Gin|Rum|Espumante Casa|Espumante|St Pierre|Xarope Marie|Xarope|Água)\s*/,'').replace(/ (\d+x)?[\d,]+(ml|L)\b.*/,'').replace(/ (long neck|lata)$/,''))}).join('')}</div></div>`).join('');
 const cm=c.on.filter(i=>i.mk),mkt=cm.reduce((a,i)=>a+i.mk*S.q[i.id],0),our=cm.reduce((a,i)=>a+i.p*S.q[i.id],0);
 $('save').textContent=mkt>our?`Nos itens que deu para comparar, o fornecedor sai por ${R(our)} e o mercado por ${R(mkt)}: economia de ${R(mkt-our)}.`:'';
-$('pp').textContent=R(c.tot/c.pe);$('tt').textContent=R(c.tot);$('note').textContent=c.miss.length?'Total sem '+c.miss.join(' e '):'Total';
+$('pp').textContent=R(c.tot/c.pe);$('tt').textContent=R(c.tot);$('note').textContent=c.miss.length?'Total só das bebidas':'Total com frete';
 $('msg').textContent=msg(c);$('copy').disabled=!c.on.length;$('undo').disabled=!H.length;
 for(const t of[0,1])$('m'+t).setAttribute('aria-pressed',S.tab==t);
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
