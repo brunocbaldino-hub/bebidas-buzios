@@ -3,7 +3,7 @@
 <title>Bebidas de Búzios</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Bebidas de Búzios">
-<meta property="og:description" content="Veja o pedido e vote no que falta.">
+<meta property="og:description" content="Monte a lista, veja quanto dá por pessoa e mande no grupo.">
 <meta property="og:image" content="https://brunocbaldino-hub.github.io/bebidas-buzios/capa.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
@@ -87,7 +87,7 @@ header label{max-width:420px;margin-top:16px;font-size:18px}header input{min-hei
 #cp{padding-top:0;border-top:0;background:#e2f1ee;color:#10282c}#gm{background:#fff}#shelf{border-bottom:0}#cp .acts{margin-top:0}#cp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;margin-top:6px}#gm{user-select:text}
 @media(max-width:620px){#cp .acts button{width:100%;min-height:50px}}
 </style></head><body>
-<header class="band"><h1>Bebidas de Búzios</h1><p class="how">Escreva seu nome, toque nas bebidas que você quer e vote.</p><label for="vn">Seu nome<input id="vn" autocomplete="given-name" maxlength="30" enterkeyhint="done"></label><p id="need" role="status"></p><p id="eh"></p><p id="el"></p></header>
+<header class="band"><h1>Bebidas de Búzios</h1><p class="how">Toque nas bebidas, mude a quantidade, copie a lista e mande no grupo.</p><label for="vn">Seu nome (opcional)<input id="vn" autocomplete="given-name" maxlength="30" enterkeyhint="done"></label><p id="need" role="status"></p><p id="eh"></p><p id="el"></p></header>
 <section class="band" id="have"><span id="hp"></span><div><h2>2 Grey Goose</h2><p>Já temos! Não entram na conta.</p></div></section>
 <section class="band" id="shelf"></section>
 <section class="band" id="cp"><div class="acts"><button class="p" id="cg" type="button">Copiar lista para o grupo</button><button id="cf" type="button">Copiar para o fornecedor</button></div><details><summary>Ver a lista do grupo</summary><pre id="gm"></pre></details></section>
@@ -176,9 +176,9 @@ const msg=(c,t)=>{if(!c.on.length)return'O pedido está vazio. Adicione uma bebi
 const sec=f=>CT.map(([n,gs])=>[n,c.on.filter(i=>gs.includes(i.g))]).filter(x=>x[1].length).map(([n,a])=>`${n}\n\n${f(n,a)}`);
 if(!t){const lo=c.on.filter(i=>['ice','heiln','heilt','amslt'].includes(i.id)).map(i=>i.g==2?nm(i):'Smirnoff Ice').concat(c.on.some(i=>i.g==9)?['Red Bull']:[]);
 return`Oi! Quero fazer um pedido, pode confirmar disponibilidade e valor?\n\n${sec((n,a)=>a.map(i=>`* ${S.q[i.id]} ${i.n}`).join('\n')).join('\n\n')}\n\nPela tabela deu ${R(c.sup)}.\n\nVocês entregam? Qual o frete e o prazo? Precisa chegar antes do dia 28/12.${lo.length?`\n${jn(lo)}: vende por unidade ou só em caixa fechada?`:''}`}
-const p=sec((n,a)=>(n=='Energéticos'?'Red Bull\n':'')+a.map(i=>`* ${SH[i.id]||i.g==2?S.q[i.id]*i.u:qt(i,S.q[i.id])+' de'} ${SH[i.id]||nm(i)}`).join('\n')),k=p.findIndex(x=>x.startsWith('Energéticos'));
-p.splice(k<0?p.length:k,0,'Fora as garrafas que já temos\n\n* 2 Grey Goose');
-return`BEBIDAS – BÚZIOS\n(fornecedor do Deza)\n\n${p.join('\n\n')}`};
+const p=sec((n,a)=>(n=='Energéticos'?'Red Bull\n':'')+a.map(i=>`* ${SH[i.id]||i.g==2?S.q[i.id]*i.u:qt(i,S.q[i.id])+' de'} ${SH[i.id]||nm(i)}: ${R(i.p*S.q[i.id])}`).join('\n')),k=p.findIndex(x=>x.startsWith('Energéticos'));
+p.splice(k<0?p.length:k,0,'Fora as garrafas que já temos\n\n* 2 Grey Goose');const who=S.v.n.trim();
+return`BEBIDAS – BÚZIOS\n(fornecedor do Deza)${who?`\nLista de ${who}`:''}\n\n${p.join('\n\n')}\n\nTotal: ${R(c.tot)}\nPor pessoa: ${R(c.tot/c.pe)} (${c.pe} pessoas)\nAinda falta somar ${c.left}.`.replace(/\u00a0/g,' ')};
 const ex=I.filter(i=>i.g>3&&i.g<9||i.g==2),bb=I.filter(i=>i.g==2),py=I.find(i=>i.id=='praya'),co=i=>i.g==2?0:i.g>5?2:1,MX=c=>[1,3,2][c],GT=['Cerveja','Espumantes e garrafas','Complementos'],pk=()=>ex.filter(i=>S.q[i.id]>0),nm=i=>i.sn||i.n.replace(/^(Gin|Rum|Espumante Casa|Espumante)\s*/,'').replace(/ 1L$/,'').replace(/^Néctar de /,'Néctar ').replace(/ (\d+x)?\d+ml$/,'').replace(/ (lata|long neck)$/,'').replace(/^(St Pierre|Xarope)\s*/,'').replace(/ (Moscatel|Frisante Rosé|Réserve Brut)$/,''),ck='<em><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></em>',esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),flat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const ES=['qm','perini','chandon','pinkmoon'],DR=[
 ['Moscow mule',['absolut','moningen'],'1 dose de vodka, 1 de xarope de gengibre, meia de limão. Completa com água com gás e gelo.','Salton','https://www.salton.com.br/artigo/drinks-com-vodka-receitas-faceis'],
@@ -212,19 +212,17 @@ $('vb').innerHTML=[2,4,5,6,7,8].map(g=>`<h3>${G[g]}</h3>${g==2?'<p>Só uma fica 
 $('rl').innerHTML=DR.map((d,n)=>`<details id="d-${n}"><summary><span class="dp"></span><span class="dn"><b>${d[0]}</b><small></small></span></summary><div><p>${d[2]}${d[4]?` <a href="${d[4]}" target="_blank" rel="noopener">${d[3]}</a>`:''}</p><button type="button" data-dr="${n}"></button></div></details>`).join('');
 const drawDr=()=>DR.forEach((d,n)=>{const e=$('d-'+n),ms=d[1].filter(x=>!on1(x)).map(x=>[].concat(x)[0]);e.classList.toggle('ok',!ms.length);e.querySelector('.dp').innerHTML=d[1].map(x=>pic(on1(x)||[].concat(x)[0])).join('<i>+</i>');e.querySelector('.dn small').textContent=ms.length?`Falta ${jn(ms.map(sn))}`:'Já dá para fazer';const b=e.querySelector('button');b.hidden=!ms.length;b.textContent=`Colocar ${jn(ms.map(sn))} na lista`});
 $('rl').onclick=e=>{const b=e.target.closest('[data-dr]');if(!b)return;push();const q0=init().q;DR[b.dataset.dr][1].filter(x=>!on1(x)).forEach(x=>{const i=it([].concat(x)[0]);S.q[i.id]=q0[i.id]||i.vq});const y=b.closest('details').getBoundingClientRect().top;draw();scrollBy(0,b.closest('details').getBoundingClientRect().top-y)};
-const vote=()=>`Voto Búzios | ${S.v.n.replace(/[|\n]/g,' ').trim()} | ${pk().map(i=>`${nm(i)} (${qt(i,S.q[i.id])})`).join(' + ')}`;
 const tally=()=>{if(RV)return RV;const m=new Map;for(const x of S.vp.matchAll(/voto b[uú]zios\W*?\|([^|\n]*)\|([^\n]*)/gi)){const n=x[1].trim(),k=flat(n);if(!k)continue;m.delete(k);const b=x[2].split('+').map(t=>{t=flat(t).trim();return ex.filter(i=>t.startsWith(flat(nm(i)))).sort((a,b)=>nm(b).length-nm(a).length)[0]?.id}).filter(Boolean);m.set(k,{n,b:[...new Set(b)]})}return[...m.values()]};
 const bs=i=>[0,1,3,9].includes(i.g),av=(V,i,all)=>{const a=V.filter(v=>v.q&&(all||v.q[i.id])).map(v=>v.q[i.id]||0);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length/i.s)*i.s:null};
 const bq=V=>{const l=I.filter(bs).map(i=>[i,V.filter(v=>v.q&&(v.q[i.id]||0)!=i.q)]).filter(x=>x[1].length);return l.length?`<h3>Mudaram a quantidade</h3>`+l.map(([i,a])=>`<p><b>${i.n}</b>: ${a.map(v=>`${esc(v.n)} quer ${v.q[i.id]||0}`).join(', ')}. O pedido tem ${i.q}.</p>`).join(''):''};
 const win=V=>[0,1,2].map(c=>{const n=MX(c),a=ex.filter(i=>co(i)==c).map(i=>({i,w:V.filter(v=>v.b.includes(i.id)).map(v=>v.n+(v.q?` (${qt(i,v.q[i.id])})`:''))})).filter(x=>x.w.length).sort((a,b)=>b.w.length-a.w.length),cut=a[n-1]?.w.length,tie=!!a[n]&&a[n].w.length==cut;return{c,a,tied:tie?a.filter(x=>x.w.length==cut):[],top:tie?a.filter(x=>x.w.length>cut):a.slice(0,n)}});
 const BANCO={url:'',key:''},PN=location.hash.match(/^#painel(?:=([\w-]+))?$/);let RV=null,busy=false;
-if(PN){document.body.classList.add('painel');if(BANCO.url&&PN[1]){$('vpl').hidden=true;$('cs').textContent='Carregando os votos...'}}
+if(!BANCO.url)$('count').hidden=true;if(PN){document.body.classList.add('painel');if(BANCO.url&&PN[1]){$('vpl').hidden=true;$('cs').textContent='Carregando os votos...'}}
 const rpc=async(f,b)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const x=await fetch(`${BANCO.url}/rest/v1/rpc/${f}`,{method:'POST',signal:c.signal,headers:{apikey:BANCO.key,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!x.ok)throw Error(x.status);return x.status==204?null:await x.json().catch(()=>null)}finally{clearTimeout(t)}};
 const pay=()=>I.filter(i=>S.q[i.id]>0).map(i=>i.id+':'+S.q[i.id]),sig=()=>S.v.n.trim().toLowerCase()+'|'+pay(),say=(t,bad)=>{$('need').textContent=t;$('need').classList.toggle('bad',!!bad)};
-function drawGo(){const b=$('go'),same=S.v.s&&S.v.s==sig();b.disabled=busy||!!(BANCO.url&&same);b.textContent=!BANCO.url?'Votar no WhatsApp':busy?'Enviando...':same?'Voto enviado':S.v.s?'Atualizar voto':'Votar'}
-async function go(){if(!S.v.n.trim()){say('Falta seu nome.',1);$('vn').scrollIntoView({block:'center'});$('vn').focus({preventScroll:true});return}
-if(!(BANCO.url?pay():pk()).length){$('vote').scrollIntoView();$('go').textContent='Escolha uma bebida';setTimeout(drawGo,2200);return}
-if(!BANCO.url){open('https://wa.me/?text='+encodeURIComponent(vote()),'_blank','noopener');return}
+function drawGo(){const b=$('go'),same=S.v.s&&S.v.s==sig();b.disabled=busy||!!(BANCO.url&&same);if(!BANCO.url){b.disabled=!pay().length;b.textContent='Copiar lista';return}b.textContent=busy?'Enviando...':same?'Voto enviado':S.v.s?'Atualizar voto':'Votar'}
+async function go(){if(!BANCO.url)return cpy($('go'),msg(calc(),1));if(!S.v.n.trim()){say('Falta seu nome.',1);$('vn').scrollIntoView({block:'center'});$('vn').focus({preventScroll:true});return}
+if(!pay().length){$('vote').scrollIntoView();$('go').textContent='Escolha uma bebida';setTimeout(drawGo,2200);return}
 const k=sig();busy=true;drawGo();let ok=true;try{await rpc('votar',{p_nome:S.v.n.trim(),p_escolhas:pay()});S.v.s=k;say('Voto de '+S.v.n.trim()+' enviado. Se mudar de ideia, é só trocar e votar de novo.')}catch{ok=false}busy=false;draw();if(!ok){$('go').textContent='Não foi. Tentar de novo';say('O voto não foi enviado. Confira a internet e tente de novo.',1)}}
 async function pull(){try{const d=await rpc('ver_votos',{p_codigo:PN[1]}),n=JSON.stringify(d),h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});$('cs').textContent=`${d.length?'':'Ninguém votou ainda. '}Os votos aparecem aqui sozinhos. Atualizado às ${h}.`;if(n!=pull.l){pull.l=n;RV=d.map(x=>{const q=Object.fromEntries(x.escolhas.map(k=>k.split(':')).filter(k=>it(k[0])).map(k=>[k[0],+k[1]||0]));return{n:x.nome,q,b:ex.filter(i=>q[i.id]).map(i=>i.id)}});draw()}}catch(e){$('cs').textContent=e.message=='400'?'O código deste link do painel não confere.':'Não deu para buscar os votos agora. Tentando de novo...'}setTimeout(pull,document.hidden?30000:6000)}
 function drawVote(c){const v=S.v;document.querySelectorAll('[data-v]').forEach(b=>{const i=it(b.dataset.v),q=S.q[i.id],k=b.parentNode;b.setAttribute('aria-pressed',q>0);k.classList.toggle('on',q>0);$('c-'+i.id).innerHTML=inf(i,q||i.vq);k.querySelector('output').textContent=ql(i,q)});
@@ -259,7 +257,7 @@ $('undo').onclick=()=>{if(H.length){S.q=JSON.parse(H.pop());draw()}};
 $('reset').onclick=()=>{push();S.q=init().q;$('list').querySelectorAll('.keep').forEach(x=>x.classList.remove('keep'));draw()};
 F.forEach(f=>$(f).addEventListener('input',()=>{S[f]=$(f).value;draw()}));
 for(const t of[0,1])$('m'+t).onclick=()=>{S.tab=t;draw()};
-const cpy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove()}b.textContent=ok?'Copiada':'Não copiou. Segure o texto para copiar';if(!ok)$('cp').querySelector('details').open=true;setTimeout(()=>b.textContent=o,2200)};
+const cpy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove()}b.textContent=ok?'Copiada, cole no grupo':'Não copiou';if(ok&&b.id=='cf')b.textContent='Copiada';if(!ok)$('cp').querySelector('details').open=true;setTimeout(()=>b.textContent=o,2200)};
 $('copy').onclick=()=>cpy($('copy'),$('msg').textContent);$('cg').onclick=()=>cpy($('cg'),msg(calc(),1));$('cf').onclick=()=>cpy($('cf'),msg(calc(),0));
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
 load(saved);if(PN&&PN[1]&&BANCO.url)pull();
